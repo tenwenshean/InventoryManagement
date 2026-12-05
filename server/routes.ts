@@ -832,7 +832,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
       // In development OR if TEST_SECRET matches, allow testing without auth
       const isDevMode = process.env.NODE_ENV === 'development';
-      const hasTestSecret = req.headers['x-test-secret'] === process.env.TEST_SECRET;
+      const hasTestSecret = !!process.env.TEST_SECRET && req.headers['x-test-secret'] === process.env.TEST_SECRET;
       
       let userIdToUse = userId;
       if (!userIdToUse && !isDevMode && !hasTestSecret) {
